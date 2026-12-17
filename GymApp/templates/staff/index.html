@@ -1,0 +1,46 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Trang nhân viên
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+    <h2 class="fw-bold">Trang nhân viên</h2>
+
+    <p class="text-muted">
+        Xin chào {{ current_user.name }}
+    </p>
+
+    <div class="row g-4 mt-3">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Quản lý hội viên</h5>
+                    <p>Thêm và xem thông tin hội viên.</p>
+                    <a href="/members" class="btn btn-primary">
+                        Xem hội viên
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5>Thanh toán</h5>
+                    <p>Quản lý thanh toán gói tập.</p>
+                    <a href="/payment" class="btn btn-success">
+                        Thanh toán
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

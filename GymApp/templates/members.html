@@ -1,0 +1,48 @@
+{%extends 'layout/base.html'%}
+
+{%block content%}
+
+<h3 class="text-info text-center mt-3">TRANG MEMBERS</h3>
+
+<table class="table">
+    <tr>
+        <th>Họ và tên</th>
+        <th>Giới tính</th>
+        <th>Năm sinh</th>
+        <th>SĐT</th>
+        <th>Email</th>
+        <th>Ngày đăng ký</th>
+        <th>User_Id</th>
+        <th>Mã khách hàng</th>
+        <th>Trạng thái</th>
+        <th>Ngày tạo</th>
+        <th>Thao tác</th>
+    </tr>
+    {%for m in members%}
+    <tr>
+        <td>{{m.name}}</td>
+        <td>{{m.gender}}</td>
+        <td>{{m.birth_date}}</td>
+        <td>{{m.phone}}</td>
+        <td>{{m.email}}</td>
+        <td>{{m.register_date}}</td>
+        <td>{{m.user_id}}</td>
+        <td>{{m.id}}</td>
+        <td>
+            {% if m.active %}
+                <span class="badge bg-success">Đang hoạt động</span>
+            {% else %}
+                <span class="badge bg-danger">Ngừng hoạt động</span>
+            {% endif %}
+        </td>
+
+        <td>{{ m.created_at }}</td>
+
+        <td>
+            <button type="button" class="btn btn-danger">X</button>
+        </td>
+    </tr>
+    {%endfor%}
+</table>
+
+{%endblock%}

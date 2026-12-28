@@ -1,0 +1,252 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Chi tiết lịch tập
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="text-info mb-1">
+                CHI TIẾT LỊCH TẬP
+            </h3>
+            <p class="text-muted mb-0">
+                Chọn ngày và khung giờ với huấn luyện viên
+            </p>
+        </div>
+
+        <a href="/user/packages"
+           class="btn btn-secondary">
+            Quay lại gói tập
+        </a>
+    </div>
+
+    {% if trainer %}
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="text-success">
+                Huấn luyện viên hiện tại
+            </h5>
+
+            <p class="mb-1">
+                <strong>Họ tên:</strong>
+                {{ trainer.name }}
+            </p>
+
+            <p class="mb-0">
+                <strong>Chuyên môn:</strong>
+                {{ trainer.specialization or "Chưa cập nhật" }}
+            </p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="mb-3">
+                Chọn lịch tập
+            </h5>
+
+            <form
+                method="post"
+                action="/user/schedule/{{ current_package.id }}"
+            >
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-4">
+                        <label for="workout_date" class="form-label">
+                            Ngày tập
+                        </label>
+
+                        <input
+                            type="date"
+                            id="workout_date"
+                            name="workout_date"
+                            class="form-control"
+                            value="{{ selected_date or '' }}"
+                            min="{{ current_date }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="col-md-5">
+                        <label for="time_slot" class="form-label">
+                            Khung giờ
+                        </label>
+
+                        <select
+                            id="time_slot"
+                            name="time_slot"
+                            class="form-select"
+                            required
+                        >
+                            <option value="">
+                                -- Chọn khung giờ --
+                            </option>
+
+                            {% for slot in slot_rows %}
+                                {% set slot_value = slot.start ~ '|' ~ slot.end %}
+                                <option
+                                    value="{{ slot_value }}"
+                                    {% if selected_start_time == slot.start
+                                          and selected_end_time == slot.end %}
+                                        selected
+                                    {% endif %}
+                                    {% if not slot.available %}
+                                        disabled
+                                    {% endif %}
+                                >
+                                    {{ slot.start }} - {{ slot.end }}
+                                    {% if not slot.available %}
+                                        (Đã có lịch)
+                                    {% endif %}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+                            Lưu lựa chọn
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            {% if date_available == True %}
+                <div class="alert alert-success mt-3 mb-0">
+                    Đã lưu lịch ngày {{ selected_date }} từ
+                    {{ selected_start_time }} đến
+                    {{ selected_end_time }}.
+                </div>
+            {% elif date_available == False %}
+                <div class="alert alert-warning mt-3 mb-0">
+                    Khung giờ này đã có lịch. Vui lòng chọn giờ khác.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if occupied_schedules %}
+    <div class="card shadow-sm">
+        <div class="card-header bg-warning">
+            Lịch đã có trong khung giờ đã chọn
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered mb-0">
+                <thead>
+                    <tr>
+                        <th>Bài tập</th>
+                        <th>Thời gian</th>
+                        <th>Hội viên</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in occupied_schedules %}
+                    <tr>
+                        <td>
+                            {% if item.exercise %}
+                                {{ item.exercise.name }}
+                            {% else %}
+                                Chờ trainer chọn bài tập
+                            {% endif %}
+                        </td>
+                        <td>
+                            {{ item.start_time }} - {{ item.end_time }}
+                        </td>
+                        <td>{{ item.member.name }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+    {% else %}
+
+    <div class="alert alert-warning">
+        Bạn chưa có huấn luyện viên trong gói tập hiện tại.
+        Vui lòng chọn huấn luyện viên khi đăng ký gói.
+    </div>
+
+    {% endif %}
+
+    {% if member_schedules %}
+    <div class="card shadow-sm mt-4">
+        <div class="card-header bg-info text-white">
+            Lịch tập của tôi
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>STT</th>
+                        <th>Huấn luyện viên</th>
+                        <th>Bài tập</th>
+                        <th>Số hiệp</th>
+                        <th>Số lần/hiệp</th>
+                        <th>Ngày tập</th>
+                        <th>Thời gian</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in member_schedules %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>
+                            {% if item.trainer %}
+                                {{ item.trainer.name }}
+                            {% else %}
+                                Chưa có
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if item.exercise %}
+                                {{ item.exercise.name }}
+                            {% else %}
+                                Chờ huấn luyện viên chọn
+                            {% endif %}
+                        </td>
+                        <td>{{ item.sets_count or "Chưa có" }}</td>
+                        <td>{{ item.reps_count or "Chưa có" }}</td>
+                        <td>{{ item.workout_date }}</td>
+                        <td>
+                            {{ item.start_time }} - {{ item.end_time }}
+                        </td>
+                        <td>
+                            {% if item.status == "SCHEDULED" %}
+                                <span class="badge bg-success">
+                                    Đã lên lịch
+                                </span>
+                            {% elif item.status == "COMPLETED" %}
+                                <span class="badge bg-primary">
+                                    Đã hoàn thành
+                                </span>
+                            {% else %}
+                                <span class="badge bg-secondary">
+                                    {{ item.status }}
+                                </span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

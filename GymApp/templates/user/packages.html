@@ -1,0 +1,102 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Gói tập của hội viên
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="text-info mb-0">
+            GÓI TẬP CỦA HỘI VIÊN
+        </h3>
+
+        <a href="/user/register_package"
+           class="btn btn-success">
+            Đăng ký gói tập
+        </a>
+    </div>
+
+    <div class="row g-4">
+        {% for item in member_packages %}
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <h5 class="card-title text-success mb-0">
+                            {{ item.package.name }}
+                        </h5>
+                        {% if item.status == "ACTIVE" %}
+                        <a href="/user/schedule/{{ item.id }}"
+                           class="btn btn-sm btn-primary">
+                            Xem chi tiết
+                        </a>
+                        {%endif%}
+                    </div>
+
+                    <p class="mb-2">
+                        <strong>Thời hạn:</strong>
+                        {{ item.package.duration_months }} tháng
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Huấn luyện viên:</strong>
+                        {% if item.trainer %}
+                        {{ item.trainer.name }}
+                        {% else %}
+                        Chưa chọn
+                        {% endif %}
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Ngày bắt đầu:</strong>
+                        {{ item.start_date or "Chưa kích hoạt" }}
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Ngày kết thúc:</strong>
+                        {{ item.end_date or "Chưa xác định" }}
+                    </p>
+
+                    <p class="mb-0">
+                        <strong>Trạng thái:</strong>
+                        {% if item.status == "ACTIVE" %}
+                        <span class="badge bg-success">
+                                Đang hoạt động
+                            </span>
+                        {% elif item.status == "PENDING" %}
+                        <span class="badge bg-warning text-dark">
+                                Chờ xác nhận
+                            </span>
+                        {% elif item.status == "EXPIRED" %}
+                        <span class="badge bg-secondary">
+                                Hết hạn
+                            </span>
+                        {% else %}
+                        <span class="badge bg-danger">
+                                Đã hủy
+                            </span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="alert alert-secondary text-center">
+                Chưa có gói tập nào.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <a href="/user"
+       class="btn btn-secondary mt-4">
+        Quay lại
+    </a>
+
+</div>
+
+{% endblock %}

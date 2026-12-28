@@ -1,0 +1,92 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Báo cáo thống kê
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+    <h2 class="fw-bold mb-4">Báo cáo thống kê</h2>
+
+    <form method="get" action="/reports" class="mb-4">
+        <label class="form-label">Chọn năm</label>
+
+        <div class="d-flex gap-2">
+            <input
+                type="number"
+                name="year"
+                value="{{ year }}"
+                class="form-control w-auto"
+                min="2000"
+                max="2100"
+            >
+
+            <button type="submit" class="btn btn-primary">
+                Xem báo cáo
+            </button>
+        </div>
+    </form>
+
+    <div class="alert alert-success">
+        Số hội viên đang hoạt động:
+        <strong>{{ active_members }}</strong>
+    </div>
+
+    <div class="card shadow-sm p-3 mb-4">
+        <h5>Số hội viên đăng ký từng tháng</h5>
+        <canvas id="memberChart"></canvas>
+    </div>
+
+    <div class="card shadow-sm p-3">
+        <h5>Doanh thu theo tháng</h5>
+        <canvas id="revenueChart"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const months = [
+    "Tháng 1", "Tháng 2", "Tháng 3",
+    "Tháng 4", "Tháng 5", "Tháng 6",
+    "Tháng 7", "Tháng 8", "Tháng 9",
+    "Tháng 10", "Tháng 11", "Tháng 12"
+];
+
+new Chart(document.getElementById("memberChart"), {
+    type: "line",
+    data: {
+        labels: months,
+        datasets: [{
+            label: "Số hội viên",
+            data: {{ member_data | tojson }},
+            borderColor: "#0d6efd",
+            backgroundColor: "rgba(13, 110, 253, 0.2)",
+            fill: true,
+            tension: 0.3
+        }]
+    }
+});
+
+new Chart(document.getElementById("revenueChart"), {
+    type: "bar",
+    data: {
+        labels: months,
+        datasets: [{
+            label: "Doanh thu",
+            data: {{ revenue_data | tojson }},
+            backgroundColor: "#198754"
+        }]
+    },
+    options: {
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}

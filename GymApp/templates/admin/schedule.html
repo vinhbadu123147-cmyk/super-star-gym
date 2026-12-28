@@ -1,0 +1,95 @@
+{% extends "layout/base.html" %}
+
+{% block title %}Lịch tập{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a href="/admin" class="btn btn-outline-secondary btn-sm">← Quay lại</a>
+
+        <div class="d-flex align-items-center gap-2">
+            <a href="/admin/schedule?week_start={{ previous_week }}"
+               class="btn btn-primary">
+                &lt;
+            </a>
+
+            <span class="fw-semibold">
+                Tuần {{ week_start.strftime("%d/%m/%Y") }}
+                - {{ week_end.strftime("%d/%m/%Y") }}
+            </span>
+
+            <a href="/admin/schedule?week_start={{ next_week }}"
+               class="btn btn-primary">
+                &gt;
+            </a>
+        </div>
+    </div>
+
+    <h3 class="text-info text-center mb-4">LỊCH TẬP TRONG TUẦN</h3>
+
+    <div class="table-responsive">
+        <table class="table table-bordered align-middle text-center">
+            <thead class="table-info">
+                <tr>
+                    <th>Khung giờ</th>
+                    <th>Thứ 2</th>
+                    <th>Thứ 3</th>
+                    <th>Thứ 4</th>
+                    <th>Thứ 5</th>
+                    <th>Thứ 6</th>
+                    <th>Thứ 7</th>
+                    <th>Chủ nhật</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for row in calendar_rows %}
+                <tr>
+                    <th class="bg-light">
+                        {{ row.start_time.strftime("%H:%M") }}<br>
+                        {{ row.end_time.strftime("%H:%M") }}
+                    </th>
+
+                    {% for day_schedules in row.days %}
+                    <td>
+                        {% for schedule in day_schedules %}
+                        <div class="bg-info-subtle border border-info rounded p-2 text-start small mb-1">
+                            <strong>
+                                {% if schedule.member %}
+                                    {{ schedule.member.name }}
+                                {% else %}
+                                    Chưa có hội viên
+                                {% endif %}
+                            </strong>
+                            <br>
+                            {% if schedule.exercise %}
+                                {{ schedule.exercise.name }}
+                            {% else %}
+                                Chưa có bài tập
+                            {% endif %}
+                            <br>
+                            HLV:
+                            {% if schedule.trainer %}
+                                {{ schedule.trainer.name }}
+                            {% else %}
+                                Chưa có
+                            {% endif %}
+                        </div>
+                        {% else %}
+                        <span class="text-muted">-</span>
+                        {% endfor %}
+                    </td>
+                    {% endfor %}
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted py-5">
+                        Tuần này chưa có lịch tập.
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

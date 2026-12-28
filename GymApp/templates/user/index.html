@@ -1,0 +1,63 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Trang hội viên
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h2 class="fw-bold">
+        Trang hội viên
+    </h2>
+
+    <p class="text-muted">
+        Xin chào {{ current_user.name }}
+    </p>
+
+    <div class="row g-4 mt-3">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>
+                        Thông tin cá nhân
+                    </h5>
+
+                    <p>
+                        Xem thông tin tài khoản của bạn.
+                    </p>
+
+                    <a href="/user/member-dt"
+                       class="btn btn-primary">
+                        Xem thông tin
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5>
+                        Xem gói tập
+                    </h5>
+
+                    <p>
+                        Xem các gói tập của bạn.
+                    </p>
+
+                    <a href="/user/packages"
+                       class="btn btn-warning">
+                        Xem gói tập
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Hội viên dưới trướng
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="text-info mb-0">
+            HỘI VIÊN DƯỚI TRƯỚNG
+        </h3>
+
+        <a href="/trainer" class="btn btn-secondary">
+            Quay lại
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-info">
+                <tr>
+                    <th>ID</th>
+                    <th>Họ tên</th>
+                    <th>Giới tính</th>
+                    <th>Số điện thoại</th>
+                    <th>Email</th>
+                    <th>Trạng thái gói</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for member in members %}
+                <tr>
+                    <td>{{ member.id }}</td>
+                    <td>{{ member.name }}</td>
+                    <td>{{ member.gender or "-" }}</td>
+                    <td>{{ member.phone }}</td>
+                    <td>{{ member.email or "-" }}</td>
+                    <td>{{ member.membership_status }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6"
+                        class="text-center text-muted py-4">
+                        Chưa có hội viên nào.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,178 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Trang chủ - Gym Super Stars
+{% endblock %}
+
+{% block content %}
+
+<section class="bg-light bg-gradient py-5">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-md-7">
+                <span class="badge bg-primary mb-3">
+                    GYM SUPER STARS
+                </span>
+
+                <h1 class="display-5 fw-bold">
+                    Cùng bạn xây dựng một cơ thể khỏe mạnh
+                </h1>
+
+                <p class="lead text-muted mt-3">
+                    Phòng gym hiện đại, chương trình tập luyện phù hợp
+                    và đội ngũ huấn luyện viên luôn đồng hành cùng bạn.
+                </p>
+
+                <div class="mt-4">
+                    <a href="{{ url_for('register') }}"
+                       class="btn btn-primary btn-lg me-2">
+                        Đăng ký ngay
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-5 text-center mt-4 mt-md-0">
+                <div class="bg-primary bg-gradient text-white rounded-4 p-5 shadow-lg">
+                    <h1 class="fw-bold mb-0 py-3">
+                        GYM SUPER STARS
+                    </h1>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="about" class="py-5">
+    <div class="container">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold">Thiết bị hiện đại</h4>
+                        <p class="text-muted mb-0">
+                            Trang bị đầy đủ máy móc phục vụ nhiều bài tập
+                            khác nhau.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold">Huấn luyện chuyên nghiệp</h4>
+                        <p class="text-muted mb-0">
+                            Được hướng dẫn bởi đội ngũ huấn luyện viên
+                            giàu kinh nghiệm.
+                        </p>
+                        <a href="/trainers" class="btn btn-primary mt-3">
+                            Xem danh sách
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    <div class="card-body p-4">
+                        <h4 class="fw-bold">Theo dõi tiến độ</h4>
+                        <p class="text-muted mb-0">
+                            Quản lý gói tập, lịch tập và quá trình rèn luyện
+                            của hội viên.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="bg-light py-5">
+    <div class="container">
+        <div class="row align-items-center g-4">
+
+            <div class="col-md-6">
+                <h2 class="fw-bold text-primary">
+                    Tập luyện theo mục tiêu của bạn
+                </h2>
+
+                <p class="text-muted mt-3">
+                    Dù mục tiêu của bạn là tăng cơ, giảm cân hay cải thiện
+                    sức khỏe, chúng tôi luôn có chương trình phù hợp.
+                </p>
+
+                <a href="{{ url_for('register') }}"
+                   class="btn btn-primary mt-2">
+                    Bắt đầu ngay
+                </a>
+            </div>
+
+            <div class="col-md-6">
+                <div class="p-4 bg-white rounded-3 shadow-sm">
+
+                    <h5 class="fw-bold mb-3">
+                        Các gói tập tại phòng gym
+                    </h5>
+
+                    {% for package in packages %}
+                    <div class="border-bottom py-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="fw-bold mb-1">
+                                    {{ package.name }}
+                                </h6>
+                                <small class="text-muted">
+                                    Thời hạn: {{ package.duration_months }} tháng
+                                </small>
+                            </div>
+
+                            <strong class="text-primary">
+                                {{ "{:,.0f}".format(package.price|float) }} VNĐ
+                            </strong>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p class="text-muted">
+                        Hiện chưa có gói tập nào.
+                    </p>
+                    {% endfor %}
+
+                    <a href="{{ url_for('register') }}"
+                       class="btn btn-primary mt-3">
+                        Đăng ký ngay
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="bg-primary bg-gradient rounded-4 text-center text-white p-5 shadow">
+
+            <h2 class="fw-bold">
+                Sẵn sàng thay đổi bản thân?
+            </h2>
+
+            <p class="mb-4">
+                Đăng ký tài khoản và bắt đầu hành trình tập luyện
+                ngay hôm nay.
+            </p>
+
+            <a href="{{ url_for('register') }}"
+               class="btn btn-light text-primary fw-bold px-4">
+                Đăng ký tài khoản
+            </a>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Lịch tập của trainer
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="text-info mb-0">
+            LỊCH TẬP ĐƯỢC PHÂN CÔNG
+        </h3>
+
+        <a href="/trainer" class="btn btn-secondary">
+            Quay lại
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-info">
+                <tr>
+                    <th>ID</th>
+                    <th>Hội viên</th>
+                    <th>Bài tập</th>
+                    <th>Ngày tập</th>
+                    <th>Thời gian</th>
+                    <th>Số hiệp</th>
+                    <th>Số lần/hiệp</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for schedule in schedules %}
+                <tr>
+                    <td>{{ schedule.id }}</td>
+                    <td>{{ schedule.member.name }}</td>
+
+                    <td>
+                            <select
+                                form="update-schedule-{{ schedule.id }}"
+                                name="exercise_id"
+                                class="form-select form-select-sm"
+                                required
+                            >
+                                <option value="">
+                                    -- Chọn bài tập --
+                                </option>
+
+                                {% for exercise in exercises %}
+                                <option
+                                    value="{{ exercise.id }}"
+                                    {% if schedule.exercise_id == exercise.id %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ exercise.name }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                    </td>
+
+                    <td>{{ schedule.workout_date }}</td>
+
+                    <td>
+                        {{ schedule.start_time }} - {{ schedule.end_time }}
+                    </td>
+
+                    <td>
+                        <input
+                            form="update-schedule-{{ schedule.id }}"
+                            type="number"
+                            name="sets_count"
+                            class="form-control form-control-sm"
+                            value="{{ schedule.sets_count or '' }}"
+                            min="1"
+                            required
+                        >
+                    </td>
+
+                    <td>
+                        <input
+                            form="update-schedule-{{ schedule.id }}"
+                            type="number"
+                            name="reps_count"
+                            class="form-control form-control-sm"
+                            value="{{ schedule.reps_count or '' }}"
+                            min="1"
+                            required
+                        >
+                    </td>
+
+                    <td>{{ schedule.status }}</td>
+
+                    <td class="text-nowrap">
+                        <form
+                            id="update-schedule-{{ schedule.id }}"
+                            method="post"
+                            action="/trainer/schedules/{{ schedule.id }}/update"
+                        ></form>
+
+                        <button
+                            type="submit"
+                            form="update-schedule-{{ schedule.id }}"
+                            class="btn btn-success btn-sm"
+                        >
+                            Lưu
+                        </button>
+
+                        <form
+                            method="post"
+                            action="/trainer/schedules/{{ schedule.id }}/delete"
+                            class="d-inline"
+                        >
+                            <button
+                                type="submit"
+                                class="btn btn-danger btn-sm"
+                            >
+                                Xóa
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9"
+                        class="text-center text-muted py-4">
+                        Chưa có lịch tập nào.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

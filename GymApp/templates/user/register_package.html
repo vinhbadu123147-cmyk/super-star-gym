@@ -1,0 +1,143 @@
+{% extends "layout/base.html" %}
+
+{% block title %}
+Đăng ký gói tập
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <h3 class="text-center text-success mb-4">
+        ĐĂNG KÝ GÓI TẬP
+    </h3>
+
+    {% if qr_url %}
+
+    <div class="card shadow-sm mx-auto"
+         style="max-width: 500px;">
+
+        <div class="card-body text-center">
+
+            <h5 class="text-success">
+                Quét mã QR để thanh toán
+            </h5>
+
+            <img src="{{ qr_url }}"
+                 alt="Mã QR thanh toán"
+                 class="img-fluid my-3"
+                 style="max-width: 320px;">
+
+            <p class="mb-1">
+                Gói tập:
+                <strong>{{ package.name }}</strong>
+            </p>
+
+            <p class="mb-1">
+                Số tiền:
+                <strong class="text-danger">
+                    {{ "{:,.0f}".format(package.price|float) }} VNĐ
+                </strong>
+            </p>
+
+            <p class="mb-3">
+                Nội dung chuyển khoản:
+                <strong class="text-primary">
+                    {{ payment_code }}
+                </strong>
+            </p>
+
+            <div class="alert alert-warning text-start">
+                Sau khi chuyển khoản, nhân viên sẽ kiểm tra giao dịch
+                và xác nhận gói tập cho bạn.
+            </div>
+
+            <a href="/user"
+               class="btn btn-primary">
+                Tôi đã thanh toán
+            </a>
+
+        </div>
+    </div>
+
+    {% else %}
+
+    <form method="POST"
+          action="/user/register_package"
+          class="mx-auto"
+          style="max-width: 600px;">
+
+        <div class="mb-3">
+            <label for="package_id"
+                   class="form-label">
+                Gói tập
+            </label>
+
+            <select id="package_id"
+                    name="package_id"
+                    class="form-select"
+                    required>
+
+                <option value="">
+                    -- Chọn gói tập --
+                </option>
+
+                {% for item in packages %}
+                    {% if item.active %}
+                    <option value="{{ item.id }}">
+                        {{ item.name }}
+                        -
+                        {{ "{:,.0f}".format(item.price|float) }} VNĐ
+                        -
+                        {{ item.duration_months }} tháng
+                    </option>
+                    {% endif %}
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="trainer_id"
+                   class="form-label">
+                Huấn luyện viên
+            </label>
+
+            <select id="trainer_id"
+                    name="trainer_id"
+                    class="form-select">
+
+                <option value="">
+                    -- Không chọn huấn luyện viên --
+                </option>
+
+                {% for trainer in trainers %}
+                <option value="{{ trainer.id }}">
+                    {{ trainer.name }}
+
+                    {% if trainer.specialization %}
+                        - {{ trainer.specialization }}
+                    {% endif %}
+                </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <button type="submit"
+                class="btn btn-success">
+            Tạo mã QR thanh toán
+        </button>
+
+        <a href="/user"
+           class="btn btn-secondary">
+            Quay lại
+        </a>
+
+    </form>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
